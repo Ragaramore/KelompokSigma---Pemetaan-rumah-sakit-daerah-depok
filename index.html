@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KELOMPOK SIGMA</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-heart-pulse" style="color:#0ea5e9;"></i> SIGMA
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" onclick="showPage('home')">Beranda</a></li>
+            <li><a href="#" onclick="showPage('map')" class="btn-nav">Cari Faskes</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="page active">
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1>Peta Digital & <br><span class="highlight">Layanan Kesehatan</span></h1>
+
+                <p class="interactive-text">
+                    Platform informasi kesehatan untuk menemukan lokasi
+                    <span class="term" data-tooltip="Fasilitas kesehatan tingkat lanjut dengan layanan dokter spesialis & rawat inap 24 jam.">Rumah Sakit Rujukan</span>,
+                    <span class="term" data-tooltip="Fasilitas kesehatan tingkat pertama untuk pengobatan dasar, cek lab, dan rawat jalan.">Klinik & Apotek</span>, serta akses
+                    <span class="term" data-tooltip="Petunjuk arah langsung (Google Maps) menuju lokasi gawat darurat.">Navigasi Akurat</span>.
+                </p>
+
+                <button class="btn-primary" onclick="showPage('map')">
+                    Cari Lokasi Terdekat <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        <footer class="main-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fa-solid fa-heart-pulse" style="color:#0ea5e9;"></i> SIGMA</h3>
+                    <p>Sistem Informasi Geografis Pemetaan Kesehatan Daerah Depok</p>
+                </div>
+                <div class="footer-section footer-center">
+                    <div class="stat-item">
+                        <span class="stat-emoji">🏥</span>
+                        <span class="stat-number">11</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-emoji">💊</span>
+                        <span class="stat-number">7</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-emoji">🦷</span>
+                        <span class="stat-number">6</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-emoji">🍚</span>
+                        <span class="stat-number">6</span>
+                    </div>
+                </div>
+                <div class="footer-section footer-right">
+                    <h4>Kontak</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Kelompok SIGMA. All Rights Reserved.</p>
+            </div>
+        </footer>
+    </section>
+
+    <section id="map-page" class="page">
+
+        <div class="search-wrapper">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="search-input" placeholder="Cari RS atau Klinik..." onkeyup="searchLocation()">
+            </div>
+            <ul id="search-results" class="results-list"></ul>
+        </div>
+
+        <div id="map"></div>
+    </section>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
